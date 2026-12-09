@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dedsecisamood.github.io/ishanfitnesshouse/sitemap.xml
