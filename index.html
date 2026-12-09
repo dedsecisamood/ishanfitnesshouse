@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ishan Fitness House</title>
-<meta name="claude:search" content="Landing page for a premium bodybuilding gym in Barishal, built around its owner, a national and international physique athlete. Black, minimal, Apple-style scroll story that starts at the gym's glass doors, which swing open as you scroll, then the lit gym sign at night, then a stage photo that grows as you scroll, a list of competition results, a feature grid for the gym and a visit section. A small music player sits in the bottom-left corner.">
+<meta name="claude:search" content="Landing page for a premium bodybuilding gym in Barishal, built around its owner, a national and international physique athlete. Black, minimal, Apple-style scroll story that starts at the gym's glass doors, which swing open when pushed, then the lit gym sign at night, then a stage photo that grows as you scroll, a list of competition results, a feature grid for the gym and a visit section. A small music player sits in the bottom-left corner.">
 <meta name="description" content="Ishan Fitness House is a premium gym in Barishal owned by Ishan Shikdar, a BABBF and international bodybuilding athlete. Open 7 am to 11 pm on C&B Road, Chowmatha.">
 <link rel="canonical" href="https://dedsecisamood.github.io/ishanfitnesshouse/">
 <meta name="theme-color" content="#000000">
@@ -57,51 +57,54 @@ img{max-width:100%;display:block}
 </head>
 <body>
 <style>
-#door{display:none}
-.mo #door{display:block;position:relative;height:250vh;background:#070605}
-.door-stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#070605}
-.scene{position:absolute;inset:0;transform-origin:50% 66%;will-change:transform}
+#door{position:fixed;inset:0;z-index:100;display:none;background:#070605;overflow:hidden}
+html.door-on #door{display:block}
+html.door-on,html.door-on body{overflow:hidden}
+.scene{position:absolute;inset:0;transform-origin:50% 66%;transition:transform 1.3s cubic-bezier(.65,0,.35,1) .75s,opacity .55s ease 1.5s}
+#door.open .scene{transform:scale(3.6);opacity:0}
 .facade{position:absolute;left:0;right:0;top:0;height:46%}
 .facade picture{display:contents}
 .facade img{width:100%;height:100%;object-fit:cover;object-position:46% 28%}
 .facade::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 30%,transparent 55%,#070605)}
 .wall{position:absolute;left:0;right:0;top:46%;bottom:0;background:linear-gradient(#070605,#0d0b09 70%,#17130e)}
-.doorway{position:absolute;left:50%;top:40%;bottom:9%;width:min(500px,80vw);transform:translateX(-50%);display:flex;perspective:1300px;border:10px solid #141414;border-bottom:0;box-shadow:0 0 0 1px #2b2b2e,0 30px 90px rgba(0,0,0,.6);background:#120c07}
-.inside{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,#fff6e6 0%,#f0c88e 22%,#8a5a2e 55%,#1a110a 100%);opacity:.7}
-.leaf{position:relative;z-index:1;flex:1;height:100%;overflow:hidden;background:linear-gradient(112deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,.06) 52%,rgba(255,255,255,0) 64%),linear-gradient(180deg,rgba(14,14,16,.93),rgba(6,6,8,.96));border:5px solid #202022;will-change:transform}
+.doorway{position:absolute;left:50%;top:40%;bottom:9%;width:min(500px,80vw);transform:translateX(-50%);display:flex;perspective:1300px;border:10px solid #141414;border-bottom:0;box-shadow:0 0 0 1px #2b2b2e,0 30px 90px rgba(0,0,0,.6);background:#120c07;cursor:pointer}
+.inside{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,#fff6e6 0%,#f0c88e 22%,#8a5a2e 55%,#1a110a 100%);opacity:.7;transition:opacity 1s ease .3s}
+#door.open .inside{opacity:1}
+.leaf{position:relative;z-index:1;flex:1;height:100%;overflow:hidden;background:linear-gradient(112deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,.06) 52%,rgba(255,255,255,0) 64%),linear-gradient(180deg,rgba(14,14,16,.93),rgba(6,6,8,.96));border:5px solid #202022;transition:transform 1.5s cubic-bezier(.7,0,.2,1);will-change:transform}
 .leaf.l{transform-origin:0 50%;border-right-width:2px}
 .leaf.r{transform-origin:100% 50%;border-left-width:2px}
+#door.open .leaf.l{transform:rotateY(-108deg)}
+#door.open .leaf.r{transform:rotateY(108deg)}
 .etch{position:absolute;top:14%;width:110%;height:17%;background:url(assets/img/logo-full.png) no-repeat center/contain;opacity:.3}
 .l .etch{left:45%}
 .r .etch{left:-55%}
 .pull{position:absolute;top:42%;height:24%;width:7px;border-radius:4px;background:linear-gradient(90deg,#7a5128,#f1cf96 45%,#9a6533);box-shadow:0 0 12px rgba(233,184,120,.25)}
 .l .pull{right:16px}
 .r .pull{left:16px}
-.spill{position:absolute;left:50%;bottom:0;height:9%;width:min(900px,150vw);transform:translateX(-50%);background:linear-gradient(rgba(240,200,142,.9),transparent);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);opacity:.14}
-.door-hint{position:absolute;left:0;right:0;bottom:2.4%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;text-align:center;color:#a39888;font-size:14px}
-.door-hint b{font-weight:600;color:#f3d29a;font-size:15px}
-.door-hint svg{width:18px;height:18px;color:#e9b878;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-.mo .nav{transition:opacity .4s,transform .4s}
-.mo:not(.past-door) .nav{opacity:0;transform:translateY(-100%);pointer-events:none}
-.mo .mp{transition:opacity .4s,transform .4s}
-.mo:not(.past-door) .mp{opacity:0;transform:translateY(16px);pointer-events:none}
+.push{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);z-index:3;min-height:48px;padding:0 24px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(233,184,120,.55);color:#f3d29a;font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .3s,background .2s}
+.push:hover{background:rgba(30,20,10,.75)}
+.push::after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:1px solid rgba(233,184,120,.55);animation:pulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes pulse{from{transform:scale(.94);opacity:.9}to{transform:scale(1.22);opacity:0}}
+#door.open .push{opacity:0;pointer-events:none}
+.spill{position:absolute;left:50%;bottom:0;height:9%;width:min(900px,150vw);transform:translateX(-50%);background:linear-gradient(rgba(240,200,142,.9),transparent);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);opacity:.14;transition:opacity 1s ease .3s}
+#door.open .spill{opacity:.5}
+.door-hint{position:absolute;left:0;right:0;bottom:2.6%;z-index:2;margin:0;text-align:center;font-size:13px;color:#8e8577;transition:opacity .3s}
+#door.open .door-hint{opacity:0}
 </style>
-<section id="door" aria-label="The entrance of Ishan Fitness House. Scroll to step inside.">
-  <div class="door-stick">
-    <div class="scene">
-      <div class="facade"><picture><source srcset="assets/img/gym-sign.webp" type="image/webp"><img src="assets/img/gym-sign.jpg" alt="" width="1350" height="680"></picture></div>
-      <div class="wall"></div>
-      <div class="spill" aria-hidden="true"></div>
-      <div class="doorway" aria-hidden="true">
-        <i class="inside"></i>
-        <div class="leaf l"><i class="etch"></i><b class="pull"></b></div>
-        <div class="leaf r"><i class="etch"></i><b class="pull"></b></div>
-      </div>
+<div id="door" role="dialog" aria-modal="true" aria-label="Entrance to Ishan Fitness House">
+  <div class="scene">
+    <div class="facade"><picture><source srcset="assets/img/gym-sign.webp" type="image/webp"><img src="assets/img/gym-sign.jpg" alt="" width="1350" height="680"></picture></div>
+    <div class="wall"></div>
+    <div class="spill" aria-hidden="true"></div>
+    <div class="doorway">
+      <i class="inside" aria-hidden="true"></i>
+      <div class="leaf l" aria-hidden="true"><i class="etch"></i><b class="pull"></b></div>
+      <div class="leaf r" aria-hidden="true"><i class="etch"></i><b class="pull"></b></div>
+      <button class="push" id="pushBtn" type="button">Push to enter</button>
     </div>
-    <p class="door-hint"><b>Scroll to step inside</b><span>Tap anywhere for sound</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></p>
   </div>
-</section>
+  <p class="door-hint">Turn your sound on for the full welcome</p>
+</div>
 
 
 <style>
@@ -514,17 +517,6 @@ img{max-width:100%;display:block}
       G.fromTo(".hero-img img", { scale: 1.12 }, { scale: 1, duration: 2.6, ease: "power2.out" });
       G.from(".h-in", { y: 34, opacity: 0, duration: 1.2, ease: "power3.out", stagger: 0.09, delay: 0.35 });
     };
-    // The door: scrolling pushes both doors open, then walks the camera through the doorway.
-    const doorTl = G.timeline({ scrollTrigger: { trigger: "#door", start: "top top", end: "bottom bottom", scrub: 0.7 } });
-    doorTl.to(".door-hint", { opacity: 0, y: 20, ease: "none", duration: 0.08 }, 0)
-      .to(".leaf.l", { rotateY: -108, ease: "power1.inOut", duration: 0.5 }, 0.04)
-      .to(".leaf.r", { rotateY: 108, ease: "power1.inOut", duration: 0.5 }, 0.04)
-      .to(".inside", { opacity: 1, ease: "none", duration: 0.4 }, 0.1)
-      .to(".spill", { opacity: 0.5, ease: "none", duration: 0.4 }, 0.1)
-      .to(".scene", { scale: 3.6, ease: "power2.in", duration: 0.58 }, 0.42)
-      .to(".scene", { opacity: 0, ease: "none", duration: 0.08 }, 0.92);
-    ST.create({ trigger: "#door", start: "bottom 85%", onEnter: () => root.classList.add("past-door"), onLeaveBack: () => root.classList.remove("past-door") });
-    ST.create({ trigger: ".hero", start: "top 70%", once: true, onEnter: () => { root.classList.add("entered"); heroIn(); } });
     G.to(".hero-img img", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
     const frame = document.querySelector(".frame");
@@ -602,15 +594,46 @@ img{max-width:100%;display:block}
   const kick = e => {
     if (e && e.target && e.target.closest && (e.target.closest("#mp") || e.target.closest("#mpMini"))) return;
     tryPlay();
-    if (!audio.paused) ["pointerdown", "pointerup", "touchend", "keydown"].forEach(t => removeEventListener(t, kick, true));
+    if (!audio.paused) ["pointerdown", "keydown", "touchstart"].forEach(t => removeEventListener(t, kick, true));
   };
-  ["pointerdown", "pointerup", "touchend", "keydown"].forEach(t => addEventListener(t, kick, { capture: true, passive: true }));
+  ["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, kick, { capture: true, passive: true }));
   tryPlay();
   ui();
 
   // ---------- the gym door ----------
-  // Without motion there is no door: the page starts at the gym sign.
-  if (!root.classList.contains("mo")) root.classList.add("entered", "past-door");
+  // The visitor pushes the door to come in. That push is also the tap browsers need before they allow sound.
+  const door = document.getElementById("door"), pushBtn = document.getElementById("pushBtn");
+  const enterSite = () => {
+    root.classList.remove("door-on");
+    root.classList.add("entered");
+    if (door) door.remove();
+    if (lenis) lenis.start();
+    heroIn();
+    if (ST) ST.refresh();
+  };
+  if (door && !reduce) {
+    try { history.scrollRestoration = "manual"; } catch (err) {}
+    scrollTo(0, 0);
+    root.classList.add("door-on");
+    if (lenis) lenis.stop();
+    setTimeout(() => pushBtn.focus({ preventScroll: true }), 300);
+    let opened = false;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      userPaused = false;
+      tryPlay();
+      door.classList.add("open");
+      setTimeout(enterSite, 2050);
+    };
+    pushBtn.addEventListener("click", open);
+    door.querySelector(".doorway").addEventListener("click", open);
+    addEventListener("keydown", e => {
+      if (!opened && root.classList.contains("door-on") && (e.key === "Enter" || e.key === " " || e.key === "Escape")) { e.preventDefault(); open(); }
+    });
+  } else {
+    enterSite();
+  }
 }
 </script>
 </body>
