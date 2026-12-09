@@ -143,7 +143,12 @@ html.door-on,html.door-on body{overflow:hidden}
 .entered .lights{animation:lights 1.5s .15s both}
 @keyframes lights{0%{opacity:1;animation-timing-function:steps(1,end)}14%{opacity:.4;animation-timing-function:steps(1,end)}20%{opacity:.95;animation-timing-function:steps(1,end)}31%{opacity:.18;animation-timing-function:steps(1,end)}37%{opacity:.85;animation-timing-function:steps(1,end)}50%{opacity:.1;animation-timing-function:ease-out}62%{opacity:.3}100%{opacity:0}}
 @media(max-width:700px){.hero-img img{object-position:45% 30%}}
-.hero-txt{position:relative;z-index:2;margin-top:calc(-1 * clamp(64px,10vh,110px))}
+.hero-txt{position:relative;z-index:2;margin-top:calc(-.42 * max(420px, min(78svh, 56vw)))}
+.quote{margin:0 auto clamp(26px,4vh,40px);max-width:780px;text-shadow:0 2px 28px rgba(0,0,0,.9)}
+.quote .q1{margin:0;font:700 clamp(24px,3.1vw,42px)/1.12 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em}
+.quote .q2{margin:14px auto 0;max-width:640px;font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:#d2d2d7;text-wrap:balance}
+.quote cite{display:block;margin-top:14px;font-style:normal;font-size:14px;font-weight:600;color:#e9b878}
+@media(max-width:600px){.hero-txt{margin-top:-150px}}
 .intro{text-align:center;padding:clamp(64px,11vh,120px) 0 0}
 .intro h1{font-size:clamp(58px,11.5vw,168px);line-height:.95;font-weight:800;letter-spacing:-.045em}
 .intro .sub{max-width:640px;margin:26px auto 0;font-size:clamp(18px,1.9vw,23px);line-height:1.4;color:var(--mute)}
@@ -165,6 +170,11 @@ html.door-on,html.door-on body{overflow:hidden}
 <section class="hero">
   <div class="hero-img"><picture><source srcset="assets/img/gym-sign.webp" type="image/webp"><img src="assets/img/gym-sign.jpg" alt="The lit sign above the entrance of Ishan Fitness House in Barishal at night" width="1350" height="680" fetchpriority="high"></picture><i class="lights" aria-hidden="true"></i></div>
   <div class="wrap hero-txt">
+    <blockquote class="quote h-in">
+      <p class="q1">I don’t quit when it hurts.<br>I don’t quit when I’m tired.</p>
+      <p class="q2">I’ll keep fighting until my last breath, because one day I’ll stand on the biggest stage in the world with Bangladesh on my back.</p>
+      <cite>Ishan Shikdar</cite>
+    </blockquote>
     <div class="cta h-in">
       <a class="btn br" href="#visit">Visit the gym</a>
       <a class="lnk" href="#record">See his record <span aria-hidden="true">›</span></a>
