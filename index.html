@@ -452,14 +452,14 @@ html[data-mode=light] .plate{background:#0b0b0c;padding:18px 26px}
 .disc{--b:1;--g:0}
 .disc::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(233,184,120,.55),rgba(233,184,120,0) 68%);opacity:var(--g);pointer-events:none}
 .spk{position:absolute;inset:6px;border-radius:50%;transform:scale(calc(1 + (var(--b) - 1) * .22));background:#121214;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 3px #0a0a0b,inset 0 0 0 4px rgba(255,255,255,.06)}
-.cone{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#45454b 0,#26262a 45%,#141416 80%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 0 0 1px rgba(0,0,0,.6);transform:scale(var(--b))}
-.cap{position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#f7d9a8,#e9b878 45%,#9c6d36);box-shadow:0 1px 2px rgba(0,0,0,.6);transform:scale(calc(1 + (var(--b) - 1) * 1.6))}
-.wave{position:absolute;inset:6px;border-radius:50%;border:2px solid #e9b878;opacity:0;pointer-events:none}
-.mp.on:not(.live) .cone{animation:thump .5s cubic-bezier(.2,.7,.3,1) infinite}
-.mp.on:not(.live) .cap{animation:thump2 .5s cubic-bezier(.2,.7,.3,1) infinite}
+.sp-cone{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#45454b 0,#26262a 45%,#141416 80%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 0 0 1px rgba(0,0,0,.6);transform:scale(var(--b))}
+.sp-cap{position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#f7d9a8,#e9b878 45%,#9c6d36);box-shadow:0 1px 2px rgba(0,0,0,.6);transform:scale(calc(1 + (var(--b) - 1) * 1.6))}
+.sp-wave{position:absolute;inset:6px;border-radius:50%;border:2px solid #e9b878;opacity:0;pointer-events:none}
+.mp.on:not(.live) .sp-cone{animation:thump .5s cubic-bezier(.2,.7,.3,1) infinite}
+.mp.on:not(.live) .sp-cap{animation:thump2 .5s cubic-bezier(.2,.7,.3,1) infinite}
 @keyframes thump{0%{transform:scale(1.26)}60%,100%{transform:scale(1)}}
 @keyframes thump2{0%{transform:scale(1.45)}60%,100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.mp.on .cone,.mp.on .cap{animation:none}}
+@media (prefers-reduced-motion:reduce){.mp.on .sp-cone,.mp.on .sp-cap{animation:none}}
 .meta{display:flex;flex-direction:column;line-height:1.2;padding-right:4px}
 .meta b{font:600 14px/1.2 "Inter Tight",sans-serif}
 .meta span{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute);margin-top:3px;white-space:nowrap}
@@ -481,7 +481,7 @@ html[data-mode=light] .plate{background:#0b0b0c;padding:18px 26px}
 <div class="mp" id="mp" role="region" aria-label="Music player">
   <div class="disc" aria-hidden="true">
     <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2.5"/><circle id="ring" cx="22" cy="22" r="20" fill="none" stroke="#e9b878" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66"/></svg>
-    <div class="spk"><i class="wave"></i><i class="wave"></i><i class="cone"></i><i class="cap"></i></div>
+    <div class="spk"><i class="sp-wave"></i><i class="sp-wave"></i><i class="sp-cone"></i><i class="sp-cap"></i></div>
   </div>
   <div class="meta"><b>La A'oud</b><span><i class="eq"><i></i><i></i><i></i></i><em id="mpStat" style="font-style:normal">AL HAYBA</em></span></div>
   <button class="pp" id="mpPlay" type="button" aria-label="Play music">
@@ -604,7 +604,7 @@ html[data-mode=light] .plate{background:#0b0b0c;padding:18px 26px}
     else stat.textContent = "AL HAYBA";
   };
   // ---------- bass speaker: the cone kicks with the low end of the track ----------
-  const disc = mp.querySelector(".disc"), waves = [...mp.querySelectorAll(".wave")];
+  const disc = mp.querySelector(".disc"), waves = [...mp.querySelectorAll(".sp-wave")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let actx = null, an = null, bins = null, raf = 0, slow = 0, lastHit = 0, waveI = 0;
   const wireBass = () => {
